@@ -89,6 +89,7 @@ const isContent = (content) =>
         (Array.isArray(project.screenshots) &&
           project.screenshots.every((image) => hasStrings(image, ["src", "alt", "caption"])))) &&
       (project.demoCredentials === undefined ||
+        project.demoCredentials === null ||
         hasStrings(project.demoCredentials, ["email", "password", "note"])),
   ) &&
   content.experiments.every(
